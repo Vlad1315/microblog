@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+
+        <h1>📝 Register</h1>
+
+        {{ form_start(registrationForm) }}
+
+        <div class="form-group">
+            {{ form_label(registrationForm.email) }}
+            {{ form_widget(registrationForm.email) }}
+        </div>
+
+        <div class="form-group checkbox-row">
+            {{ form_widget(registrationForm.agreeTerms) }}
+            {{ form_label(registrationForm.agreeTerms) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(registrationForm.plainPassword.first) }}
+            {{ form_widget(registrationForm.plainPassword.first) }}
+        </div>
+
+        <div class="form-group">
+            {{ form_label(registrationForm.plainPassword.second) }}
+            {{ form_widget(registrationForm.plainPassword.second) }}
+        </div>
+
+        <button class="btn-primary">Create account</button>
+
+        {{ form_end(registrationForm) }}
+
+        <div class="switch">
+            Already have an account?
+            <a href="{{ path('app_login') }}">Sign in</a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

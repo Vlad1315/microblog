@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="top-bar">
+    <h2>✨ My MicroBlog</h2>
+    <div class="user-info">
+        {{ app.user.email }}
+        <a href="{{ path('app_logout') }}">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="post new-post">
+        <h3>➕ New post</h3>
+
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <button type="submit" class="btn">Publish</button>
+        {{ form_end(form) }}
+    </div>
+
+    {% for post in posts %}
+        <div class="post">
+            <h3>{{ post.title }}</h3>
+
+            <p class="content">{{ post.content }}</p>
+
+            <small>
+                🕒 {{ post.createdAt|date('Y-m-d H:i') }} |
+                👤 {{ post.author.email }}
+            </small>
+
+            {% if app.user == post.author %}
+                <div class="actions">
+                    <a class="btn" href="{{ path('post_edit', {id: post.id}) }}">
+                        ✏️ Edit
+                    </a>
+
+                    <form method="post"
+                          action="{{ path('post_delete', {id: post.id}) }}">
+                        <input type="hidden"
+                               name="_token"
+                               value="{{ csrf_token('delete_post_' ~ post.id) }}">
+                        <button class="delete">
+                            🗑 Delete
+                        </button>
+                    </form>
+                </div>
+            {% endif %}
+        </div>
+    {% else %}
+        <p style="color:white;">No posts yet.</p>
+    {% endfor %}
+
+</div>
+{% endblock %}
